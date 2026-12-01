@@ -15,6 +15,7 @@
 }
 *,*::before,*::after { box-sizing: border-box }
 html { scroll-behavior: smooth }
+html[data-translating] { visibility: hidden }
 body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55 }
 img { display: block; max-width: 100%; height: auto }
 a { color: inherit; text-underline-offset: .25em }

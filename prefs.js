@@ -3,11 +3,21 @@
   if (aliases.includes(location.hostname.toLowerCase())) {
     location.replace('https://yasnitsa.ru' + location.pathname + location.search + location.hash);
   }
+  const root = document.documentElement;
+  const browserLanguage = navigator.languages?.[0] || navigator.language || '';
+  let language = /^ru(?:-|$)/i.test(browserLanguage) ? 'ru' : 'en';
+  let theme;
   try {
-    const theme = localStorage.getItem('yasnitsa-theme');
-    document.documentElement.dataset.theme = ['light', 'dark'].includes(theme)
-      ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  } catch {
-    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const savedLanguage = localStorage.getItem('yasnitsa-lang');
+    if (savedLanguage === 'ru' || savedLanguage === 'en') language = savedLanguage;
+    theme = localStorage.getItem('yasnitsa-theme');
+  } catch { /* Use browser preferences when storage is disabled. */ }
+
+  root.dataset.language = language;
+  root.dataset.theme = ['light', 'dark'].includes(theme)
+    ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if (language === 'en' && root.hasAttribute('data-bilingual-site')) {
+    root.dataset.translating = '';
+    setTimeout(() => delete root.dataset.translating, 2000);
   }
 })();

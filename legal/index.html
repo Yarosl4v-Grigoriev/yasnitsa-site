@@ -5,9 +5,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../assets/mark.svg">
+<script src="../prefs.js?v=locale-20261201"></script>
 <link rel="stylesheet" href="../styles.css">
 <title>Условия заявки и правила передачи материалов — Ясница</title>
+<script>
+  (() => {
+    const root = document.documentElement;
+    const preferredLanguage = root.dataset.language || 'ru';
+    const russianTitle = document.title;
+    const englishAnchors = ['#english', '#terms-en', '#photos-en'];
+    const russianAnchors = ['#russian', '#order', '#materials', '#contact'];
+
+    function setLanguage() {
+      const anchor = location.hash;
+      const language = englishAnchors.includes(anchor) ? 'en'
+        : russianAnchors.includes(anchor) ? 'ru' : preferredLanguage;
+      root.lang = language;
+      root.dataset.language = language;
+      document.title = language === 'en' ? 'Order and material guidelines — Yasnitsa' : russianTitle;
+      return anchor;
+    }
+
+    setLanguage();
+    addEventListener('hashchange', () => {
+      const anchor = setLanguage();
+      document.getElementById(anchor.slice(1))?.scrollIntoView();
+    });
+  })();
+</script>
 <style>
+  html[data-language="ru"] #english, html[data-language="en"] #russian { display: none; }
   .guidelines { max-width: 46rem; padding-block: 3rem 4rem; }
   .guidelines h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.12; margin-block: 1.5rem; }
   .guidelines h2 { margin-block: 2rem .55rem; font-size: 1.5rem; }
@@ -17,6 +44,7 @@
 </head>
 <body>
 <main class="wrap guidelines">
+<div id="russian" lang="ru">
 <a href="../">На сайт Ясницы</a> · <a href="#english" lang="en">English</a>
 <h1>Условия заявки и правила передачи материалов</h1>
 <nav aria-label="Разделы страницы"><a href="#order">Как оформить заказ</a> · <a href="#materials">Правила передачи материалов</a> · <a href="#contact">Контакт</a></nav>
@@ -34,9 +62,11 @@
 <h2 id="contact">Если нужно сообщить о проблеме</h2>
 <p>Для общих вопросов напишите на <a href="mailto:ygrigfactor@gmail.com">ygrigfactor@gmail.com</a>. Если материал ушёл по ошибке, напишите об этом без вложений. Для первого сообщения достаточно сказать, где и когда вы его отправили.</p>
 </section>
+</div>
 <section id="english" lang="en" aria-labelledby="terms-en">
-<h2 id="terms-en">Order and material guidelines</h2>
-<p><a href="#order">Читать на русском</a> · <a href="#photos-en">Photos</a></p>
+<a href="../">Back to Yasnitsa</a> · <a href="#russian" lang="ru">Русский</a>
+<h1 id="terms-en">Order and material guidelines</h1>
+<nav aria-label="Page sections"><a href="#photos-en">Photos</a></nav>
 <h3>How to arrange an order</h3>
 <p>In your first message, tell us the idea, the occasion and your preferred date. We confirm the price, deliverables, timeline and revision terms in writing before payment. For business orders, we also agree on paperwork and how you can use the film.</p>
 <p>Before paying, check the recipient and payment details against the agreed order. Confirm any unexpected changes through a contact you already know. Keep one-time codes, PINs and card security codes private.</p>

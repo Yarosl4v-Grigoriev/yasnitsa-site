@@ -42,12 +42,14 @@ const wishes = [
 ];
 
 const ruText = new WeakMap();
-const translated = [...document.querySelectorAll('[data-en], [data-en-label], [data-en-placeholder]')];
+const translated = document.querySelectorAll('[data-en], [data-en-label], [data-en-placeholder], [data-en-href], [data-en-src]');
 for (const el of translated) {
   ruText.set(el, {
     text: el.textContent,
     label: el.getAttribute('aria-label'),
     placeholder: el.getAttribute('placeholder'),
+    href: el.getAttribute('href'),
+    src: el.getAttribute('src'),
   });
 }
 
@@ -96,7 +98,7 @@ const orderFormats = {
 };
 const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>';
 const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.4A8.6 8.6 0 0 1 9.6 3.6a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>';
-let lang = read('lang') === 'en' ? 'en' : 'ru';
+let lang = root.dataset.language || 'ru';
 let wishIndex;
 let orderKind = 'family';
 const notesByFormat = new Map();
@@ -141,11 +143,14 @@ function updateDraft() {
 
 function applyLanguage() {
   root.lang = lang;
+  root.dataset.language = lang;
   for (const el of translated) {
     const ru = ruText.get(el);
     if (el.hasAttribute('data-en')) el.textContent = pick(ru.text, el.dataset.en);
     if (el.hasAttribute('data-en-label')) el.setAttribute('aria-label', pick(ru.label, el.dataset.enLabel));
     if (el.hasAttribute('data-en-placeholder')) el.setAttribute('placeholder', pick(ru.placeholder, el.dataset.enPlaceholder));
+    if (el.hasAttribute('data-en-href')) el.setAttribute('href', pick(ru.href, el.dataset.enHref));
+    if (el.hasAttribute('data-en-src')) el.setAttribute('src', pick(ru.src, el.dataset.enSrc));
   }
   const {title, placeholder} = orderFormats[orderKind];
   document.querySelector('#order-title').textContent = pick(...title);
@@ -158,6 +163,7 @@ function applyLanguage() {
   drawControls();
   drawWish();
   updateDraft();
+  delete root.dataset.translating;
 }
 
 languageButton.addEventListener('click', () => {
@@ -190,7 +196,7 @@ for (const link of document.querySelectorAll('[data-video]')) {
     document.querySelector('#video-title').textContent = pick(link.dataset.titleRu, link.dataset.titleEn);
     videoStatus.hidden = true;
     videoStatus.querySelector('a').href = link.href;
-    video.poster = link.querySelector('img')?.currentSrc || '';
+    video.poster = link.querySelector('img')?.src || '';
     video.preload = 'metadata';
     video.src = link.href;
     videoDialog.showModal();
@@ -220,6 +226,7 @@ for (const dialog of [videoDialog, orderDialog]) {
   });
   dialog.addEventListener('close', () => {
     if (dialog === videoDialog) {
+      currentVideo = null;
       video.pause();
       video.removeAttribute('src');
       video.load();
