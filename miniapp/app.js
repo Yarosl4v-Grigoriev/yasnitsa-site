@@ -1,4 +1,4 @@
-import { stories, validateBrief, formatBrief, faq, priceRows } from './domain.js?v=photo-guidelines-20261123';
+import { stories, validateBrief, formatBrief, faq, priceRows } from './domain.js?v=brief-privacy-20261201';
 const app = document.querySelector('#app');
 const tg = window.Telegram?.WebApp;
 let filter = 'all', selected = 'custom', draft = {}, reviewing = false;
@@ -9,12 +9,6 @@ let faqTopic = faq[0].id;
 const e = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const manager='https://t.me/manageryas';
 function toast(text){const el=document.querySelector('#toast');el.textContent=text;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',4000);}
-function managerURL(message = '') {
-  const url = new URL(manager);
-  if (message) url.searchParams.set('text', message);
-  return url.href;
-}
-
 function openManager(event) {
   if (event?.currentTarget?.tagName === 'A' &&
       (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
@@ -133,7 +127,7 @@ function brief() {
         <h1>Заказать мультфильм</h1>
         <p class="muted">Расскажите идею и повод. Здесь вы подготовите черновик. Фото для первого сообщения не нужны. <a href="#prices" class="text-button">Посмотреть цены</a></p>
       </div>
-      <form class="form-card" id="brief-form">
+      <form class="form-card" id="brief-form" method="dialog" autocomplete="off">
         <div class="form-grid">
           <label class="field wide">Сюжет
             <select name="story">${options.map(item => `<option value="${item.id}" ${kind === item.id ? 'selected' : ''}>${item.title}</option>`).join('')}</select>
@@ -183,13 +177,13 @@ function review() {
     <div class="brief-wrap">
       <div class="page-intro">
         <h1>Проверьте заявку</h1>
-        <p class="muted">Заявка откроется черновиком у @manageryas. Нажмите «Отправить» в Telegram, чтобы менеджер её получил. Перед отправкой проверьте, что в тексте нет личных данных героя и других людей.</p>
+        <p class="muted">Скопируйте заявку и вставьте её в чат с @manageryas. Перед отправкой проверьте, что в тексте нет личных данных героя и других людей.</p>
       </div>
       <section class="form-card">
         <div class="summary" id="summary"></div>
         <div class="actions">
-          <a class="btn" id="send-request" href="${e(managerURL(text))}" target="_blank" rel="noopener noreferrer">Открыть черновик в Telegram</a>
-          <button class="btn outline" id="copy" type="button">Скопировать текст</button>
+          <button class="btn" id="copy" type="button">Скопировать заявку</button>
+          <a class="btn outline" id="send-request" href="${manager}" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
         </div>
         <div id="copy-fallback" hidden>
           <p class="hint">Выделите и скопируйте текст ниже.</p>

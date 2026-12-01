@@ -70,6 +70,8 @@ const orderDialog = document.querySelector('#order-dialog');
 const videoDialog = document.querySelector('#video-dialog');
 const video = videoDialog.querySelector('video');
 const brief = document.querySelector('#brief');
+const copyStatus = document.querySelector('#copy-status');
+const copyFallback = document.querySelector('#copy-fallback');
 const orderFormats = {
   family: {
     title: ['Расскажите о будущем мультфильме', 'Tell us about your film'],
@@ -129,16 +131,27 @@ function newWish() {
   drawWish();
 }
 
-function updateDraft() {
+function clearCopyFeedback() {
+  copyStatus.textContent = '';
+  copyFallback.hidden = true;
+  copyFallback.value = '';
+}
+
+async function copyDraft() {
+  clearCopyFeedback();
   const note = brief.value.trim();
-  const {title, topic} = orderFormats[orderKind];
-  const subject = pick(...title);
+  const {topic} = orderFormats[orderKind];
   const intro = pick(`Здравствуйте! Хочу обсудить ${topic[0]}.`, `Hello! I’d like to discuss ${topic[1]}.`);
-  const body = note ? intro + '\n\n' + note : intro;
-  document.querySelector('#telegram-draft').href =
-    'https://t.me/manageryas?text=' + encodeURIComponent(body);
-  document.querySelector('#email-draft').href =
-    'mailto:yasnitsa4@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  const text = note ? intro + '\n\n' + note : intro;
+  try {
+    await navigator.clipboard.writeText(text);
+    copyStatus.textContent = pick('Черновик скопирован.', 'Draft copied.');
+  } catch {
+    copyStatus.textContent = pick('Скопируйте текст из поля ниже.', 'Copy the text from the field below.');
+    copyFallback.hidden = false;
+    copyFallback.value = text;
+    copyFallback.select();
+  }
 }
 
 function applyLanguage() {
@@ -162,7 +175,7 @@ function applyLanguage() {
   }
   drawControls();
   drawWish();
-  updateDraft();
+  clearCopyFeedback();
   delete root.dataset.translating;
 }
 
@@ -177,7 +190,8 @@ themeButton.addEventListener('click', () => {
   drawControls();
 });
 document.querySelector('#wish-next').addEventListener('click', newWish);
-brief.addEventListener('input', updateDraft);
+brief.addEventListener('input', clearCopyFeedback);
+document.querySelector('#copy-brief').addEventListener('click', copyDraft);
 document.querySelector('#order-form').addEventListener('submit', event => event.preventDefault());
 
 function normalClick(event) {

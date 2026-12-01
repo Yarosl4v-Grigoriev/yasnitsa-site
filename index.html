@@ -13,7 +13,7 @@
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 <script src="./prefs.js?v=locale-20261201"></script>
 <link rel="stylesheet" href="./styles.css?v=locale-20261201">
-<script src="./site.js?v=locale-20261201" defer></script>
+<script src="./site.js?v=brief-privacy-20261201" defer></script>
 </head>
 <body data-assets="./assets/">
 <a class="skip" href="#main"><span data-en="Skip to content">К содержанию</span></a>
@@ -128,12 +128,14 @@
 <div class="modal-body"><p data-en="Custom project" class="kicker">Заказной проект</p>
 <h2 id="order-title"></h2>
 <p data-en="Tell us a little about your idea. We’ll suggest an approach and agree on timing and cost.">Коротко опишите идею. Мы подскажем, что можно сделать, и согласуем сроки и стоимость.</p>
-<form id="order-form">
+<form id="order-form" method="dialog" autocomplete="off">
 <label for="brief"><span data-en="Idea, occasion or goal">Идея, повод или задача</span></label>
 <textarea id="brief" maxlength="650" rows="4" placeholder="Например: сказка про маленького пилота на день рождения" data-en-placeholder="For example: a little pilot’s birthday adventure"></textarea>
-<p class="field-note"><span data-en="The draft opens in Telegram or your email app. Please send it there when you are ready.">Черновик откроется в Telegram или в почтовом приложении. Отправьте его, когда будете готовы.</span></p>
+<p class="field-note"><span data-en="Copy the draft, then paste it into Telegram or your email app.">Скопируйте черновик, затем вставьте его в Telegram или письмо.</span></p>
 <p class="field-note"><span data-en="Keep the first message to the idea and date. Leave out photos, children’s details and third-party data.">В первом сообщении достаточно идеи и даты. Оставьте за пределами заявки фото и личные данные.</span> <a href="./legal/#materials" data-en-href="./legal/#photos-en" data-en="Material guidelines">Правила передачи материалов</a>.</p>
-<div class="buttons"><a class="button primary" id="telegram-draft" href="https://t.me/manageryas"><span data-en="Open Telegram">Открыть Telegram</span></a><a class="button secondary" id="email-draft" href="mailto:yasnitsa4@gmail.com"><span data-en="Use email">Написать на почту</span></a></div>
+<div class="buttons"><button class="button primary" type="button" id="copy-brief" data-en="Copy draft">Скопировать черновик</button><a class="button secondary" href="https://t.me/manageryas" rel="noreferrer"><span data-en="Open Telegram">Открыть Telegram</span></a><a class="button secondary" href="mailto:yasnitsa4@gmail.com"><span data-en="Use email">Написать на почту</span></a></div>
+<p class="field-note" id="copy-status" role="status"></p>
+<textarea id="copy-fallback" rows="4" readonly hidden aria-label="Готовый черновик" data-en-label="Draft to copy"></textarea>
 </form></div></dialog>
 </body>
 </html>
