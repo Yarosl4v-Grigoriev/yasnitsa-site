@@ -1,4 +1,4 @@
-import { stories, validateBrief, formatBrief, faq, priceRows } from './domain.js?v=brief-privacy-20261201';
+import { stories, validateBrief, formatBrief, faq, priceRows } from './domain.js?v=orders-20261207';
 const app = document.querySelector('#app');
 const tg = window.Telegram?.WebApp;
 let filter = 'all', selected = 'custom', draft = {}, reviewing = false;
@@ -177,13 +177,14 @@ function review() {
     <div class="brief-wrap">
       <div class="page-intro">
         <h1>Проверьте заявку</h1>
-        <p class="muted">Скопируйте заявку и вставьте её в чат с @manageryas. Перед отправкой проверьте, что в тексте нет личных данных героя и других людей.</p>
+        <p class="muted">Выберите Telegram или почту. Черновик откроется в выбранном сервисе для проверки и отправки. Перед отправкой проверьте, что в тексте нет личных данных героя и других людей.</p>
       </div>
       <section class="form-card">
         <div class="summary" id="summary"></div>
         <div class="actions">
-          <button class="btn" id="copy" type="button">Скопировать заявку</button>
-          <a class="btn outline" id="send-request" href="${manager}" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+          <a class="btn" id="send-request" href="${manager}" target="_blank" rel="noopener noreferrer">Продолжить в Telegram</a>
+          <a class="btn outline" id="email-request" href="mailto:yasnitsa4@gmail.com">Открыть письмо</a>
+          <button class="btn outline" id="copy" type="button">Скопировать заявку</button>
         </div>
         <div id="copy-fallback" hidden>
           <p class="hint">Выделите и скопируйте текст ниже.</p>
@@ -192,6 +193,9 @@ function review() {
       </section>
     </div>`;
   app.querySelector('#summary').textContent = text;
+  const body = encodeURIComponent(text);
+  app.querySelector('#email-request').href = 'mailto:yasnitsa4@gmail.com?body=' + body;
+  app.querySelector('#send-request').href = manager + '?text=' + body;
   app.querySelector('#send-request').onclick = openManager;
   app.querySelector('#copy').onclick = async () => {
     try {
@@ -262,7 +266,7 @@ function prices() {
       </div>
       <p class="muted">С 61-й по 180-ю секунду добавляем 60 ₽ за секунду. С 181-й по 300-ю секунду добавляем 70 ₽ за секунду. Истории дольше 5 минут и дополнительные герои считаем отдельно.</p>
       <h2>Что входит</h2>
-      <p class="muted">Сюжет, образ героя, пробная сцена, озвучка, музыка, до двух точечных правок и готовый MP4. По согласованию можем использовать фото. <span lang="en">Photos are optional and can be shared by arrangement.</span></p>
+      <p class="muted">Сюжет, образ одного героя, первые 10 секунд на согласование, озвучка, музыка, два раунда финальных правок анимации и файл MP4. <span lang="en">Photos are optional and can be shared by arrangement.</span></p>
       <div class="actions"><a href="#brief" class="btn sun">Заполнить заявку</a><a href="https://vk.com/studyyasnitsa" class="btn outline" target="_blank" rel="noopener">Ясница ВКонтакте</a></div>
     </section>`;
 }
