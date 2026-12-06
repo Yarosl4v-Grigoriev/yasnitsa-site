@@ -104,3 +104,18 @@
   .festive-heading { padding-inline: 17px; }
   .festive-heading::after { border-width: 15px; }
 }
+
+.holiday-feature { padding-block: clamp(1.4rem, 3vw, 3rem); }
+.seasonal-heading { margin-bottom: 1.15rem; }
+.seasonal-heading h1 { margin-top: .35rem; font-size: clamp(2.15rem, 5.6vw, 5.5rem); }
+.seasonal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 3rem); }
+.seasonal-grid article { display: flex; align-items: flex-start; flex-direction: column; gap: .75rem; }
+.seasonal-grid article > p { line-height: 1.5; }
+.seasonal-grid .button { margin-top: auto; }
+.seasonal-film, .holiday-business .business-film { width: 100%; aspect-ratio: 16 / 9; }
+.seasonal-film .play { position: static; }
+.seasonal-film .film-caption { color: white; }
+@media (max-width: 650px) {
+  .seasonal-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+  .seasonal-heading h1 { font-size: clamp(1.8rem, 8.5vw, 3rem); }
+}

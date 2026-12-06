@@ -73,6 +73,11 @@ const brief = document.querySelector('#brief');
 const copyStatus = document.querySelector('#copy-status');
 const copyFallback = document.querySelector('#copy-fallback');
 const orderFormats = {
+  companyHoliday: {
+    title: ['Новогодний фильм для компании', 'A New Year film for your company'],
+    topic: ['новогодний фильм для детей сотрудников', 'a New Year film for employees’ children'],
+    placeholder: ['К какой дате нужен фильм и о чьей работе расскажем?', 'When do you need the film and whose work should it feature?'],
+  },
   holiday: {
     title: ['К какой дате нужен подарок?', 'When is the holiday screening?'],
     topic: ['новогодний мультфильм', 'a holiday film'],
