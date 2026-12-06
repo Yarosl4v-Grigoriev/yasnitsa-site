@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104" width="104" height="104">
+  <defs>
+    <g id="lamp">
+      <path d="M0 0v3" stroke="#3c6457" stroke-width="2"/>
+      <ellipse cy="6" rx="2.7" ry="4.1" fill="currentColor" stroke="#705d43" stroke-width=".65"/>
+      <path d="M-.9 4.7v1.6" stroke="#fff6d9" stroke-width=".9" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#698471" stroke-width="1.35">
+    <path d="M4 20Q3 5 20 5Q52 17 84 5Q101 2 99 20Q87 52 99 84Q101 101 84 99Q52 88 20 99Q3 102 4 84Q17 52 4 20Z"/>
+  </g>
+  <use href="#lamp" transform="translate(16 5) rotate(24)" color="#e69684"/>
+  <use href="#lamp" transform="translate(36 9.5) rotate(17)" color="#ffcf70"/>
+  <use href="#lamp" transform="translate(66 10) rotate(-15)" color="#8ccacc"/>
+  <use href="#lamp" transform="translate(88 5) rotate(-23)" color="#efaa94"/>
+  <use href="#lamp" transform="translate(93 45) rotate(-75)" color="#ffcf70"/>
+  <use href="#lamp" transform="translate(87 99) rotate(166)" color="#8ccacc"/>
+  <use href="#lamp" transform="translate(66 94.5) rotate(195)" color="#ffcf70"/>
+  <use href="#lamp" transform="translate(36 94.5) rotate(165)" color="#e69684"/>
+  <use href="#lamp" transform="translate(15 99) rotate(190)" color="#ffcf70"/>
+  <use href="#lamp" transform="translate(10 58) rotate(77)" color="#8ccacc"/>
+</svg>

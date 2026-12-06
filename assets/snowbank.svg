@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 58">
+  <defs>
+    <linearGradient id="snow" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffffff"/><stop offset=".67" stop-color="#eef7f8"/><stop offset="1" stop-color="#c6dfe2"/>
+    </linearGradient>
+  </defs>
+  <path d="M2 53C35 52 48 44 74 44s37 6 56 3c30-5 48-27 85-26 25 0 34 8 47 8 24 0 32-21 66-21 38 0 53 34 90 42-78 7-157 5-222 5-89 0-137 3-194-2Z" fill="url(#snow)" stroke="#accdd2"/>
+  <path d="M171 37q24-15 46-11m76-6q28-17 51-5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M73 50q24-2 40 0m139-13q14 0 28-6m66-12 10 6" stroke="#d3e6e9" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

@@ -65,3 +65,36 @@
 @media (max-width: 600px) { .winter-flake:nth-child(even) { display: none; } }
 @media print { .winter-ribbon, .winter-snow { display: none; } }
 .winter-switch[hidden] { display: none; }
+
+/* The centre stays empty so every line of the heading can wrap naturally. */
+@media screen {
+  .festive-heading {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 18px 23px 20px;
+  }
+  .festive-heading::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 19px solid transparent;
+    border-image: url("assets/festoon.svg") 20 round;
+    pointer-events: none;
+  }
+  .snowbank-section::after {
+    content: '';
+    display: block;
+    width: min(70%, 25rem);
+    aspect-ratio: 420 / 58;
+    margin: 1rem .5rem 0 auto;
+    background: url("assets/snowbank.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+  .snowbank-section.bank-left::after {
+    margin-inline: .5rem auto;
+    width: min(54%, 17rem);
+    transform: scaleX(-1);
+  }
+}
