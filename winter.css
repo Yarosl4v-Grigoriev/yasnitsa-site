@@ -98,3 +98,9 @@
     transform: scaleX(-1);
   }
 }
+@media screen and (max-width: 460px) {
+  .hero-copy { min-width: 0; }
+  .hero .festive-heading { font-size: clamp(2.3rem, 10.5vw, 3.05rem); }
+  .festive-heading { padding-inline: 17px; }
+  .festive-heading::after { border-width: 15px; }
+}
