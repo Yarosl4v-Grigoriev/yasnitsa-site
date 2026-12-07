@@ -255,7 +255,7 @@ function prices() {
     <section class="narrow">
       <div class="page-intro">
         <h1 id="price-title">Цены на мультфильмы</h1>
-        <p class="muted">Российские цены за историю с одним главным героем. Для заказов из других стран — на 20% выше при том же объёме. <a href="../#prices">Международный прайс в долларах</a>.</p>
+        <p class="muted">Цены за историю с одним главным героем.</p>
       </div>
       <div class="price-sheet">
         <table aria-labelledby="price-title">
