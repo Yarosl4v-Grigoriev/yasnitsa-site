@@ -9,17 +9,90 @@
   background: linear-gradient(110deg, #113c37, #20594b 65%, #173e38);
   border-bottom: 1px solid #b69e67;
 }
-.winter-lights {
-  flex: 1;
-  height: 38px;
+.winter-ribbon {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 3px 4px at 16px 20px, #fff1ac 75%, transparent),
-    radial-gradient(ellipse 3px 4px at 51px 25px, #ffa28d 75%, transparent),
-    radial-gradient(ellipse 3px 4px at 85px 20px, #ade4dc 75%, transparent),
-    radial-gradient(ellipse 68px 24px at 51px -3px, transparent 95%, #a0b39a 97%, transparent);
-  background-size: 102px 38px;
-  mask-image: linear-gradient(90deg, transparent, black 5%, black 93%, transparent);
+  min-height: 62px;
+}
+.winter-ribbon::before, .winter-ribbon::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -2px;
+  width: clamp(175px, 22vw, 280px);
+  aspect-ratio: 308 / 102;
+  background: url('assets/winter-bough.svg') top left / contain no-repeat;
+  pointer-events: none;
+}
+.winter-ribbon::before { left: 0; }
+.winter-ribbon::after { right: 0; transform: scaleX(-1); }
+.winter-lights {
+  position: relative;
+  flex: 1;
+  height: 54px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  overflow: hidden;
+}
+.winter-lights::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 51px 16px at 50% 1px, transparent 92%, #a9b29a 97%, transparent) 0 0 / 100px 20px repeat-x;
+}
+.winter-bulb {
+  position: absolute;
+  top: 17px;
+  left: calc(50px + var(--lamp-index) * 100px);
+  width: 7px;
+  height: 11px;
+  border-radius: 45% 45% 60% 60%;
+  background: radial-gradient(at 32% 28%, #fff8dd, var(--bulb-colour) 60%);
+  color: var(--bulb-colour);
+  box-shadow: 0 1px 6px 1px currentColor;
+  transform: translateX(-50%) rotate(-8deg);
+}
+.winter-bulb::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 1px;
+  width: 5px;
+  height: 4px;
+  border-radius: 1px;
+  background: #a89772;
+}
+html[data-winter-motion="on"] .winter-bulb {
+  animation: lamp-glow 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--lamp-index) * -.45s);
+}
+@keyframes lamp-glow {
+  0%, 75%, 100% { opacity: .57; box-shadow: 0 1px 3px currentColor; }
+  30% { opacity: 1; box-shadow: 0 1px 8px 2px currentColor; }
+}
+.winter-ribbon .winter-switch { background: #17483f; border-radius: 2rem; z-index: 1; }
+.winter-ribbon .winter-switch:hover { background: #286251; }
+.winter-bird {
+  position: absolute;
+  left: -54px;
+  top: 16vh;
+  width: clamp(32px, 4vw, 52px);
+  aspect-ratio: 90 / 58;
+  background: url('assets/bullfinch.svg') center / contain no-repeat;
+  animation: bullfinch-pass 34s linear infinite;
+}
+@keyframes bullfinch-pass {
+  0%, 74% { transform: translate3d(0, 0, 0); }
+  80% { transform: translate3d(30vw, -3vh, 0) rotate(-5deg); }
+  86% { transform: translate3d(62vw, 1vh, 0) rotate(4deg); }
+  94%, 100% { transform: translate3d(calc(100vw + 110px), -4vh, 0); }
+}
+@media (max-width: 640px) {
+  .winter-ribbon { min-height: 50px; }
+  .winter-lights { height: 44px; }
+  .winter-ribbon::after { display: none; }
 }
 .winter-switch {
   flex: none;
@@ -86,15 +159,15 @@
   .snowbank-section::after {
     content: '';
     display: block;
-    width: min(70%, 25rem);
-    aspect-ratio: 420 / 58;
+    width: min(82%, 31rem);
+    aspect-ratio: 460 / 104;
     margin: 1rem .5rem 0 auto;
-    background: url("assets/snowbank.svg") center / contain no-repeat;
+    background: url("assets/snowbank-gifts.svg") center / contain no-repeat;
     pointer-events: none;
   }
   .snowbank-section.bank-left::after {
     margin-inline: .5rem auto;
-    width: min(54%, 17rem);
+    width: min(68%, 22rem);
     transform: scaleX(-1);
   }
 }

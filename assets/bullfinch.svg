@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 58">
+ <style>
+ @media (prefers-reduced-motion: no-preference) {
+   .wing { transform-origin: 48px 33px; animation: flap .46s ease-in-out infinite alternate; }
+   @keyframes flap { to { transform: rotate(-18deg) scaleY(.58); } }
+ }
+ </style>
+ <defs>
+  <linearGradient id="breast" x2=".2" y2="1"><stop stop-color="#ec927b"/><stop offset=".7" stop-color="#ce534b"/><stop offset="1" stop-color="#f3b4a0"/></linearGradient>
+  <linearGradient id="feathers" x2=".7" y2="1"><stop stop-color="#a9b6b7"/><stop offset=".6" stop-color="#626e78"/><stop offset="1" stop-color="#293744"/></linearGradient>
+ </defs>
+ <path d="M40 35 5 40l4 4 22-2-21 6 6 2 30-9Z" fill="#313d49"/>
+ <path d="M43 35Q29 35 18 39l12 3 16-2Z" fill="#edece1"/>
+ <path d="M28 39c8-11 15-16 28-15 3-9 16-14 23-6 4 4 3 11-2 14-5 13-20 18-32 13Z" fill="url(#breast)"/>
+ <path d="M54 24c2-11 17-16 24-7 3 4 3 8 0 12l-8 1-7-8Z" fill="#27333e"/><circle cx="74" cy="22" r="1.2" fill="#f7eedb"/>
+ <path d="m79 22 8 3-8 3Z" fill="#34383b"/>
+ <g class="wing"><path d="M53 34C47 23 32 12 13 3l2 7-5-2 6 8-5-2c4 8 18 22 31 25Z" fill="url(#feathers)"/><path d="m16 10 24 22m-22-14 17 17" stroke="#39434d" fill="none"/><path d="m26 23 15 7 5 5-15-7Z" fill="#e3e6da"/></g>
+</svg>

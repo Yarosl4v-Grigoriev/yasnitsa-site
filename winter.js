@@ -22,10 +22,33 @@
     snow.append(flake);
   }
 
+  const lights = document.querySelector('.winter-lights');
+  const colours = ['#ffd381', '#ff9b87', '#99ddce', '#ffdb9e'];
+  const redrawLights = () => {
+    const count = Math.ceil(lights.clientWidth / 100);
+    if (lights.childElementCount === count) return;
+    const bulbs = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      const bulb = document.createElement('i');
+      bulb.className = 'winter-bulb';
+      bulb.style.setProperty('--lamp-index', i);
+      bulb.style.setProperty('--bulb-colour', colours[i % colours.length]);
+      bulbs.append(bulb);
+    }
+    lights.replaceChildren(bulbs);
+  };
+  redrawLights();
+  new ResizeObserver(redrawLights).observe(lights);
+  const bird = document.createElement('span');
+  bird.className = 'winter-bird';
+  snow.append(bird);
+
   function render() {
     const enabled = preference === 'on' || (preference !== 'off' && !motion.matches);
     const english = root.lang.startsWith('en');
     snow.hidden = !enabled;
+    root.dataset.winterMotion = enabled && !motion.matches ? 'on' : 'off';
+    bird.hidden = motion.matches;
     button.setAttribute('aria-pressed', String(enabled));
     button.textContent = english ? 'Snowflakes' : 'Снежинки';
     button.title = english
