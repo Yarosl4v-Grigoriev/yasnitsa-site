@@ -1,4 +1,4 @@
-import { stories, validateBrief, formatBrief, faq, priceRows } from './domain.js?v=orders-20261207';
+import { stories, validateBrief, formatBrief, faq, priceRows } from './domain.js?v=pricing-20261207b';
 const app = document.querySelector('#app');
 const tg = window.Telegram?.WebApp;
 let filter = 'all', selected = 'custom', draft = {}, reviewing = false;
@@ -248,14 +248,14 @@ function about() {
   app.querySelector('#chat').onclick = openManager;
 }
 
-function corporate(){app.innerHTML=`<div class="narrow"><div class="page-intro"><div class="eyebrow section-label">Ясница для компаний</div><h1>Работа родителей.<br>Волшебство для детей.</h1><p class="muted">Начните с демо «Моя мама делает чудеса». Затем обсудим вашу компанию, профессию родителей и возможную персонализацию.</p></div>${card(stories[2])}<section class="section form-card"><h2>Расскажите о вашей идее</h2><p class="muted">В чате укажите компанию, повод, число семей и желаемую дату. Мы отдельно оценим сюжет, объём персонализации и небольшой пилот.</p><button class="btn" id="chat">Обсудить с Ясницей ↗</button></section></div>`;app.querySelector('[data-play]').onclick=()=>play('corporate');app.querySelector('[data-pick]').onclick=()=>app.querySelector('#chat').focus();app.querySelector('#chat').onclick=openManager;}
+function corporate(){app.innerHTML=`<div class="narrow"><div class="page-intro"><div class="eyebrow section-label">Ясница для компаний</div><h1>Работа родителей.<br>Волшебство для детей.</h1><p class="muted">Начните с демо «Моя мама делает чудеса». Затем обсудим вашу компанию, профессию родителей и возможную персонализацию.</p></div>${card(stories[2])}<section class="section form-card"><h2>Расскажите о вашей идее</h2><p class="muted">В чате укажите компанию, повод, число семей и желаемую дату. Мы отдельно оценим сюжет, объём персонализации и пилот. Предоплата для компаний — 100%. Зарубежные компании резервируют всю сумму через Mellow Secure Deal. <a href="../business/#terms">Условия сотрудничества</a>.</p><button class="btn" id="chat">Обсудить с Ясницей ↗</button></section></div>`;app.querySelector('[data-play]').onclick=()=>play('corporate');app.querySelector('[data-pick]').onclick=()=>app.querySelector('#chat').focus();app.querySelector('#chat').onclick=openManager;}
 function prices() {
   const rubles = new Intl.NumberFormat('ru-RU');
   app.innerHTML = `
     <section class="narrow">
       <div class="page-intro">
         <h1 id="price-title">Цены на мультфильмы</h1>
-        <p class="muted">Для историй с одним главным героем. Итоговую цену фиксируем до начала работы.</p>
+        <p class="muted">Российские цены за историю с одним главным героем. Для заказов из других стран — на 20% выше при том же объёме. <a href="../#prices">Международный прайс в долларах</a>.</p>
       </div>
       <div class="price-sheet">
         <table aria-labelledby="price-title">
@@ -265,7 +265,7 @@ function prices() {
         </table>
       </div>
       <p class="muted">С 61-й по 180-ю секунду добавляем 60 ₽ за секунду. С 181-й по 300-ю секунду добавляем 70 ₽ за секунду. Истории дольше 5 минут и дополнительные герои считаем отдельно.</p>
-      <h2>Что входит</h2>
+      <p class="muted">Для личного заказа вы вносите 50% после согласования задания. Смотрите весь фильм со звуком, согласуете финальную версию и оплачиваете оставшиеся 50% перед получением MP4. Для компаний и ИП — 100% до начала работ. Особые условия обсуждаются отдельно с менеджером. <a href="../#client-steps">Как вы получите ролик</a>.</p><h2>Что входит</h2>
       <p class="muted">Сюжет, образ одного героя, первые 10 секунд на согласование, озвучка, музыка, два раунда финальных правок анимации и файл MP4. <span lang="en">Photos are optional and can be shared by arrangement.</span></p>
       <div class="actions"><a href="#brief" class="btn sun">Заполнить заявку</a><a href="https://vk.com/studyyasnitsa" class="btn outline" target="_blank" rel="noopener">Ясница ВКонтакте</a></div>
     </section>`;

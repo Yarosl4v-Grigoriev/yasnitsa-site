@@ -211,3 +211,8 @@ textarea { min-width: 0; resize: vertical; padding: .75rem; background: var(--bg
 @media (max-width: 650px) {
   #works > .quiet-link + .quiet-link { display: block; margin-inline-start: 0; }
 }
+
+@media (max-width: 540px) {
+  #prices .price-sheet th, #prices .price-sheet td { padding-inline: .5rem; }
+  #prices .price-sheet thead th { white-space: normal; }
+}
